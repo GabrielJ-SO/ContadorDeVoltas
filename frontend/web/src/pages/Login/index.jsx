@@ -1,0 +1,28 @@
+
+
+import './style.css'
+
+
+function Login() {
+
+    return (
+        <div className='container'>
+            <form>
+                <h1> Login </h1>
+                <input name='nome' placeholder='nome' type="text"/>
+                <input name='senha' placeholder='senha' type="password"/>
+                <label className='checkbox-label'>
+                    <input name='manter_conectado' className='checkbox-input' type="checkbox"/>
+                    <span> Me mantenha conectado</span>
+                </label> 
+                <button type='submit'> Entrar </button>
+            </form>
+
+            <p>Não possui login?</p>
+            <button className='btn-outline'>Cadastar</button>
+        </div>
+    )
+
+}  
+
+export default Login;

@@ -64,6 +64,26 @@
 body {
   min-height: 100vh;
   width: 100vw;
+  color: var(--text-primary);
   background: linear-gradient(135deg, var(--bg-base) 0%, var(--bg-elevated) 100%);
+}
+
+.btn-outline {
+  border-radius: 30px;
+  padding: 10px;
+  color: var(--text-primary);
+  border: var(--primary) solid;
+  background-color: transparent;
+}
+
+.btn-outline:hover {
+  background-color: var(--primary-hover);
+  border: none;
+  cursor: pointer;
+} 
+
+.btn-outline:focus-visible {
+  outline: 2px solid var(--primary-active);
+  outline-offset: 2px;
 }
 

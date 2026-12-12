@@ -1,0 +1,95 @@
+.container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding-top: 150px;
+    gap: 20px;
+}
+
+h1 {
+    color: var(--text-primary);
+    font-size: 32px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: var(--bg-surface);
+    max-width: 50%;
+    width: 400px;
+    margin-bottom: 20px;
+
+    & button {
+        border-radius: 30px;
+        background-color: var(--primary);
+        height: 40px;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 14px;
+        color: var(--on-primary)
+    }
+
+    & button:hover {
+        background-color: var(--primary-hover);
+    }
+
+    & input {
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        height: 40px;
+        background-color: var(--bg-hover);
+        font-size: 16px;
+        padding-left: 10px;
+        color: var(--text-primary);
+        outline: none;
+    }
+
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-primary);
+    gap: 12px;
+    min-height: 44px;
+}
+
+.checkbox-input {
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--bg-elevated);
+    display: grid;
+    place-content: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.checkbox-input::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    transform: scale(0);
+    transition: transform 0.10s ease;
+    background-color: #fff;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.checkbox-input:checked {
+    background-color: var(--primary-subtle);
+    border-color: var(--border);
+}
+
+.checkbox-input:checked::before {
+    transform: scale(2);
+}
+
+input[type='checkbox']:hover {
+    background-color: var(--primary-active);
+    cursor: pointer;
+}
