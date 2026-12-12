@@ -6,8 +6,8 @@ import './style.css'
 function Login() {
 
     return (
-        <div className='container'>
-            <form>
+        <div className='container-login'>
+            <form className='form-login'>
                 <h1> Login </h1>
                 <input name='nome' placeholder='nome' type="text"/>
                 <input name='senha' placeholder='senha' type="password"/>

@@ -1,4 +1,4 @@
-.container {
+.container-login {
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -6,12 +6,7 @@
     gap: 20px;
 }
 
-h1 {
-    color: var(--text-primary);
-    font-size: 32px;
-}
-
-form {
+.form-login {
     display: flex;
     flex-direction: column;
     gap: 30px;
@@ -21,20 +16,27 @@ form {
     max-width: 50%;
     width: 400px;
     margin-bottom: 20px;
+    box-shadow: var(--shadow);
 
     & button {
         border-radius: 30px;
         background-color: var(--primary);
         height: 40px;
         border: none;
-        font-weight: bold;
         cursor: pointer;
-        font-size: 14px;
         color: var(--on-primary)
     }
 
     & button:hover {
         background-color: var(--primary-hover);
+        background-color: transparent;
+        color: var(--text-primary);
+        border: var(--primary) solid 2px;
+    }
+
+    & button:focus-visible {
+        outline: 2px solid var(--primary-active);
+        outline-offset: 2px;
     }
 
     & input {
@@ -42,10 +44,20 @@ form {
         border-radius: 30px;
         height: 40px;
         background-color: var(--bg-hover);
-        font-size: 16px;
         padding-left: 10px;
         color: var(--text-primary);
         outline: none;
+    }
+
+    & input[type='checkbox'] {
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+    }
+
+    & input[type='checkbox']:hover {
+        background-color: var(--primary-active);
+        cursor: pointer;
     }
 
 }
@@ -60,10 +72,7 @@ form {
 
 .checkbox-input {
     appearance: none;
-    width: 30px;
-    height: 30px;
     border: 2px solid var(--border);
-    border-radius: 10px;
     background-color: var(--bg-elevated);
     display: grid;
     place-content: center;
@@ -76,7 +85,7 @@ form {
     height: 12px;
     transform: scale(0);
     transition: transform 0.10s ease;
-    background-color: #fff;
+    background-color: var(--text-primary);
     clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
 }
 
@@ -89,7 +98,4 @@ form {
     transform: scale(2);
 }
 
-input[type='checkbox']:hover {
-    background-color: var(--primary-active);
-    cursor: pointer;
-}
+
