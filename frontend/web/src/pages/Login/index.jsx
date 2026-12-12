@@ -1,9 +1,10 @@
-
+import { useNavigate } from 'react-router-dom';
 
 import './style.css'
 
 
 function Login() {
+    const navigate = useNavigate()
 
     return (
         <div className='container-login'>
@@ -19,7 +20,7 @@ function Login() {
             </form>
 
             <p>Não possui login?</p>
-            <button className='btn-outline'>Cadastar</button>
+            <button onClick={() => {navigate("/cadastro")}} className='btn-outline'>Cadastar</button>
         </div>
     )
 
