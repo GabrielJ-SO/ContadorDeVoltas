@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class TreinoService {
@@ -26,7 +27,7 @@ public class TreinoService {
     public Optional<Treino> buscarPorId(Long id) { return repository.findById(id); }
 
     @Transactional
-    public void iniciarTreino(long id, long atleta_id) {
+    public void iniciarTreino(long id, UUID atleta_id) {
         Treino treino = repository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Treino não encontrado."));
 
@@ -72,7 +73,7 @@ public class TreinoService {
         }
     }
 
-    public Treino verificarTreinoEmAndamento(Long atleta_id) { return repository.verificarTreinoEmAndamento(atleta_id); }
+    public Treino verificarTreinoEmAndamento(UUID atleta_id) { return repository.verificarTreinoEmAndamento(atleta_id); }
 
 
 

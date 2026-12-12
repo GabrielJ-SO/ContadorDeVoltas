@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.awt.print.Pageable;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class AtletaService {
@@ -21,11 +22,11 @@ public class AtletaService {
     @Autowired
     private TreinoRepository treinoRepository;
 
-    public Optional<Atleta> buscarPorId(Long id) { return repository.findById(id); }
+    public Optional<Atleta> buscarPorId(UUID id) { return repository.findById(id); }
 
     public Atleta salvar(Atleta atleta) { return repository.save(atleta); }
 
-    public Atleta atualizarTag(Long id, String tag) {
+    public Atleta atualizarTag(UUID id, String tag) {
         Atleta atleta = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Atleta não encontrado"));
 
@@ -34,7 +35,7 @@ public class AtletaService {
         return repository.save(atleta);
     }
 
-    public void deletar(Long id) {
+    public void deletar(UUID id) {
         if (repository.existsById(id)) {
             repository.deleteById(id);
         }
@@ -54,7 +55,7 @@ public class AtletaService {
         }
     }
 
-    public List<Treino> listarTreinos(Long id) {
+    public List<Treino> listarTreinos(UUID id) {
         Optional<Atleta> atleta = repository.findById(id);
         if (atleta.isPresent()) {
             return atleta.get().getTreinos();
@@ -64,7 +65,7 @@ public class AtletaService {
         }
     }
 
-    public List<Treino> listarTreinosComLimite(long id, int inicio, int fim) {
+    public List<Treino> listarTreinosComLimite(UUID id, int inicio, int fim) {
         Optional<Atleta> atleta = repository.findById(id);
         if (atleta.isPresent()) {
             return repository.listarTreinosComLimite(id, PageRequest.of(inicio, fim));

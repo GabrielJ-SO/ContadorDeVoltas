@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/treinos")
@@ -44,7 +45,7 @@ public class TreinoController {
     }
 
     @PostMapping("/iniciar/{atleta_id}/{id}")
-    public ResponseEntity<Void> iniciarTreino(@PathVariable Long id,  @PathVariable Long atleta_id) {
+    public ResponseEntity<Void> iniciarTreino(@PathVariable Long id,  @PathVariable UUID atleta_id) {
         service.iniciarTreino(id, atleta_id);
         return ResponseEntity.ok().build();
     }

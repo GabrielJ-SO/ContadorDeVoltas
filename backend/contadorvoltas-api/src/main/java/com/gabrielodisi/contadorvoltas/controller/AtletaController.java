@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/atleta")
@@ -23,17 +24,17 @@ public class AtletaController {
     public Atleta salvar(@RequestBody Atleta atleta){ return service.salvar(atleta); }
 
     @PatchMapping("/tag/update/{id}")
-    public ResponseEntity<Atleta> atualizarTag(@PathVariable("id") long id, @RequestBody Map<String, String> payload) {
+    public ResponseEntity<Atleta> atualizarTag(@PathVariable("id") UUID id, @RequestBody Map<String, String> payload) {
         Atleta atleta = service.atualizarTag(id, payload.get("tag"));
         return ResponseEntity.ok(atleta);
     }
 
 
     @DeleteMapping("/{id}")
-    public void deletarAtleta(@PathVariable Long id){ service.deletar(id); }
+    public void deletarAtleta(@PathVariable UUID id){ service.deletar(id); }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Atleta> buscarPorId(@PathVariable Long id){
+    public ResponseEntity<Atleta> buscarPorId(@PathVariable UUID id){
         Optional<Atleta> atleta = service.buscarPorId(id);
         return atleta.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
@@ -47,14 +48,14 @@ public class AtletaController {
     }
 
     @GetMapping("/{id}/treinos")
-    public ResponseEntity<List<Treino>> listarTreinos(@PathVariable Long id){
+    public ResponseEntity<List<Treino>> listarTreinos(@PathVariable UUID id){
         Optional<List<Treino>> treinos = Optional.ofNullable(service.listarTreinos(id));
         return treinos.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping("/{id}/treinos/{inicio}/{fim}")
-    public ResponseEntity<List<Treino>> listarTreinosComLimite(@PathVariable Long id, @PathVariable Integer inicio, @PathVariable Integer fim){
+    public ResponseEntity<List<Treino>> listarTreinosComLimite(@PathVariable UUID id, @PathVariable Integer inicio, @PathVariable Integer fim){
         Optional<List<Treino>> treinos = Optional.ofNullable(service.listarTreinosComLimite(id, inicio, fim));
         return treinos.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
