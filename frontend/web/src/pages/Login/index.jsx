@@ -28,8 +28,10 @@ function Login() {
             sessionStorage.setItem('atleta', JSON.stringify(atleta));
 
             if (manterConectado == 'on') {
-                localStorage.setItem('save', JSON.stringify({id: atleta.id, manterConectado: true}))
+                localStorage.setItem('save', JSON.stringify({id: atleta.id, nome: atleta.nome, tag: atleta.tagRFID, manterConectado: true}))
             }
+
+            navigate("/");
         }
         catch (error) {
             alert(" Usuario ou senha inválidos. ");

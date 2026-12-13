@@ -23,6 +23,8 @@ function Cadastro() {
         try {
             const info = await api.post('/atleta', body);
             sessionStorage.setItem('atleta', JSON.stringify(info.data));
+
+            navigate("/");
         }
         catch (error) {           
             alert('Nome de atleta já cadastrado.');
