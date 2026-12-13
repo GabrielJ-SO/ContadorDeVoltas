@@ -12,7 +12,7 @@ static MatrixPanel_I2S_DMA *dma_display = nullptr;
 
 static TaskHandle_t xDisplayTaskHandle = NULL;
 
-char* drawHeader();
+std::string drawHeader();
 
 
 void vDisplayTask(void *pvParameters)
@@ -34,7 +34,7 @@ void vDisplayTask(void *pvParameters)
     dma_display->setTextColor(dma_display->color565(250, 5, 5));
 
     dma_display->setCursor(0, 0);
-    dma_display->print(drawHeader());
+    dma_display->print(drawHeader().c_str());
     
     dma_display->setTextColor(dma_display->color565(250, 140, 5));
 
@@ -56,10 +56,12 @@ void vDisplayTask(void *pvParameters)
 }
 void vStartDisplayTask() { xTaskCreatePinnedToCore(vDisplayTask, "DISPLAY_TASK", 8192, NULL, 2, &xDisplayTaskHandle, 1); }
 
-char* drawHeader(){
+std::string drawHeader(){
     char headerBuffer[50];
     snprintf(headerBuffer, sizeof(headerBuffer), "Tmp Geral|vlt|Tmp vlt|rep");
     Serial.println(headerBuffer);
 
-    return headerBuffer;
+    std::string header(headerBuffer);
+
+    return header;
 }
