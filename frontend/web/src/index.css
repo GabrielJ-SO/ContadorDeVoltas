@@ -47,6 +47,7 @@
   --primary-hover: #FFD43B;
   --primary-active: #D9AC0A;
   --primary-subtle: rgba(245, 197, 24, 0.12);
+  --primary-text: #F5C518;
   --on-primary: #16140A;
 
   /* Semânticas */
@@ -72,7 +73,7 @@
   --text-secondary: #5E5C54;
   --text-muted: #8A877D;
 
-  /* Amarelo */
+  /* Primária */
   --primary: #F5C518;
   --primary-hover: #FFD43B;
   --primary-active: #D9AC0A;
@@ -101,7 +102,6 @@
 
 body {
   min-height: 100vh;
-  width: 100vw;
   color: var(--text-primary);
   background: linear-gradient(135deg, var(--bg-base) 0%, var(--bg-elevated) 100%);
 }

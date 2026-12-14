@@ -1,11 +1,17 @@
+
+import Sidebar from '../../components/Sidebar'
+
 import './style.css'
 
 function Home() {
-    return (
-        <div>
+    const atleta = JSON.parse(sessionStorage.getItem('atleta'));
 
-        </div>
+    return (
+        <>
+            <Sidebar nome={atleta.nome} descricao={'Atleta'}> </Sidebar>       
+        </>
     )
+    
 }
 
 export default Home;
