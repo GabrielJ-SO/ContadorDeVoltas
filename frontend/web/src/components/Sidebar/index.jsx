@@ -1,3 +1,5 @@
+import { NavLink } from "react-router-dom";
+
 import { TbSquareChevronsRightFilled } from "react-icons/tb";
 import { FiSettings } from "react-icons/fi";
 import { GiWeightLiftingUp } from "react-icons/gi";
@@ -7,7 +9,6 @@ import { BiRun, BiExit} from "react-icons/bi";
 
 import './style.css'
 
-
 function Sidebar({ nome, descricao, children}) {
     
     function openSidebar() {
@@ -16,7 +17,7 @@ function Sidebar({ nome, descricao, children}) {
 
     function handleItem(e) {
         document.getElementsByClassName('side-item active')[0].classList.remove('active');
-        e.currentTarget.classList.add('active');
+        e.currentTarget.parentElement.classList.add('active');
     }
 
     return (
@@ -34,32 +35,32 @@ function Sidebar({ nome, descricao, children}) {
                     </div>
 
                     <ul id="side_items">
-                        <li className="side-item active" onClick={handleItem}>
-                            <a href="#">
+                        <li className="side-item active">
+                            <NavLink to="/" onClick={handleItem}>
                                 <PiHouseLineBold className="sidebar-icon"/>
                                 <span className="item-description"> Home </span>
-                            </a>
+                            </NavLink>
                         </li>
 
-                        <li className="side-item" onClick={handleItem}>
-                            <a href="#">
+                        <li className="side-item">
+                            <NavLink to="criar_treino" onClick={handleItem}>
                                 <BiRun className="sidebar-icon"/>
-                                <span className="item-description"> Iniciar Treino </span>
-                            </a>
+                                <span className="item-description"> Criar Treino </span>
+                            </NavLink>
                         </li>
 
-                        <li className="side-item" onClick={handleItem}>
-                            <a href="#">
+                        <li className="side-item">
+                            <NavLink to="treinos" onClick={handleItem}>
                                 <GiWeightLiftingUp className="sidebar-icon"/>
                                 <span className="item-description"> Treinos </span>
-                            </a>
+                            </NavLink>
                         </li>
 
-                        <li className="side-item" onClick={handleItem}>
-                            <a href="#">
+                        <li className="side-item">
+                            <NavLink to="settings" onClick={handleItem}>
                                 <FiSettings className="sidebar-icon"/>
                                 <span className="item-description"> Configurações </span>
-                            </a>
+                            </NavLink>
                         </li>
                     </ul>
 

@@ -1,0 +1,88 @@
+
+
+#treino_form_container {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    margin: 20px auto 20px auto;
+    background-color: var(--bg-surface);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    padding-top: 35px;
+    width: 60%;
+    max-width: 60%;
+    min-width: 250px;
+
+    gap: 40px;
+}
+
+.criar-treino-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 20%;
+    gap: 30px;
+    width: 70%;
+
+    & input {
+
+        width: 100%;
+        text-align: center;
+        height: 32px;
+        border-radius: 30px;
+        outline: none;
+        border: 1px solid var(--border);
+        background-color: var(--bg-hover);
+        color: var(--text-primary);
+    }
+
+    & input:focus {
+        box-shadow: var(--shadow);
+    }
+
+    & input[type="number"]::-webkit-inner-spin-button,
+     input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+    }
+
+    & input[type="time"] {
+        display: flex;
+        justify-content: center;
+        font-size: 18px;
+        color-scheme: var(--color-scheme);
+    }
+
+    & input[type="time"]::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+    }
+
+    input[type="time"]:focus {
+        outline: none;
+        border-color: var(--border);
+    }
+
+    & button {
+        margin-top: 2rem;
+        width: 51%;
+        border-radius: 30px;
+        background-color: var(--success);
+        height: 40px;
+        border: none;
+        cursor: pointer;
+        color: var(--on-primary)
+    }
+
+    & button:hover {
+        background-color: var(--primary-hover);
+        background-color: transparent;
+        color: var(--text-primary);
+        border: var(--success) solid 2px;
+    }
+
+    & button:focus-visible {
+        outline: 2px solid var(--primary-active);
+        outline-offset: 2px;
+    }
+}
+

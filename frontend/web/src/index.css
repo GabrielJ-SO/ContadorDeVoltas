@@ -27,6 +27,9 @@
 
   /* Sombras */
   --shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+
+  /* Outros */
+  --color-scheme: dark;
 }
 
 [data-theme="grayellow"] {
@@ -58,6 +61,9 @@
   
   /* Sombras */
   --shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+
+  /* Outros */
+  --color-scheme: dark;
 }
   [data-theme="light"] {
 
@@ -89,6 +95,9 @@
 
   /* Sombras */
   --shadow: 0 4px 16px rgba(28, 27, 24, 0.12);
+
+  /* Outros */
+  --color-scheme: light;
  }
 
 
