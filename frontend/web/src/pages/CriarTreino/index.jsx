@@ -25,6 +25,8 @@ function CriarTreino() {
         <> 
             
             <header id='criar_treino_header'>
+
+
                 <select value={tipo} onChange={(e) => setTipo(e.target.value)}>
                     <option value="livre"> Treino Livre </option>
                     <option value="corrida"> Treino Corrida </option>
