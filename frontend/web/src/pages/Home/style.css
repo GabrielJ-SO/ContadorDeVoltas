@@ -1,0 +1,28 @@
+#home_header {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    height: 15vh;
+    padding-left: 10%;
+    margin-bottom: 2rem;
+}
+
+.container-home {
+    display: flex;
+    flex-flow: wrap;
+    width: 92%;
+    height: 100%;
+    margin-left: 3%;
+    gap: 15px;
+
+    border: 1px solid var(--border);
+}
+
+.card-home {
+    display: flex;
+    
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow);
+
+
+}

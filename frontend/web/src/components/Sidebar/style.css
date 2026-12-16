@@ -1,0 +1,197 @@
+.sidebar-body {
+    display: flex;
+    min-height: 100vh;
+}
+
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    z-index: 1;
+    padding-left: calc(80px + 20px);
+}
+
+#sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--bg-surface);
+    height: 100vh;
+    border-radius: 0px 15px 15px 0px;
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: all .5s;
+    min-width: 80px;
+    z-index: 2;
+
+}
+
+#sidebar_content {
+    padding: 20px;
+}
+
+#atleta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+#atleta_avatar {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+#atleta_infos {
+    display: flex;
+    flex-direction: column;
+
+    & span:last-child {
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+}
+
+#side_items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+
+}
+
+.side-item {
+    border-radius: 8px;
+    padding: 14px;
+    cursor: pointer;
+
+    & a {
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-text);
+    }
+}
+
+.side-item.active {
+    background-color: var(--primary-active);
+    color: var(--on-primary);
+
+    & a {
+        color: var(--on-primary);
+        font-weight: bold;
+    }
+
+    & .sidebar-icon {
+        color: var(--on-primary);
+    }
+}
+
+.side-item:hover:not(.active) {
+    background-color: var(--primary-hover);
+    
+    & a {
+        color: var(--on-primary);
+        font-weight: bold;
+    }
+
+    & .sidebar-icon {
+        color: var(--on-primary);
+    }
+}
+
+.sidebar-icon {
+    color: var(--primary); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+}
+
+#logout {
+    border-top: 1px solid var(--border);
+    padding: 12px;
+}
+
+#logout_btn {
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    border-radius: 8px;
+    text-align: start;
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--text-primary);
+
+    & .sidebar-icon {
+        color: var(--text-primary);
+    }
+}
+
+#logout_btn:hover { 
+    background-color: var(--danger);
+    color: var(--on-primary);
+
+    & .sidebar-icon {
+        color: var(--on-primary);
+        
+    }
+}
+
+
+#open_btn {
+    position: absolute;
+    top: 30px;
+    right: -17px;
+    background-color: transparent;
+    border: none;
+    color: var(--primary-active);
+    cursor: pointer;
+
+    & :hover {
+        color: var(--primary-hover);
+    }
+
+    & #open_btn_icon {
+        font-size: 2.5rem;
+    }
+}
+
+#open_btn_icon {
+    transition: transform .3s ease;
+}
+
+.open-sidebar #open_btn_icon {
+    transform: rotate(-540deg);
+}
+
+.item-description {
+    width: 0px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 12px;
+    transition: width .6s;
+}
+#sidebar.open-sidebar {
+    min-width: 15%;
+
+    & .item-description {
+        width: 150px;
+        font-size: 16px;
+    }
+
+    & .side-item a {
+        justify-content: flex-start;
+        gap: 14px;
+    }
+
+}

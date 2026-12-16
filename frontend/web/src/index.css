@@ -1,0 +1,152 @@
+:root,
+[data-theme="dark"] {
+  /* Superfícies */
+  --bg-base: #0D1117;
+  --bg-surface: #161B22;
+  --bg-elevated: #1F2630;
+  --bg-hover: #262E3A;
+  --border: #30394A;
+
+  /* Texto */
+  --text-primary: #E6EDF3;
+  --text-secondary: #9AA7B8;
+  --text-muted: #6B7788;
+
+  /* Primária */
+  --primary: #7C8CFF;
+  --primary-hover: #9AA6FF;
+  --primary-active: #6372EE;
+  --primary-subtle: rgba(124, 140, 255, 0.12);
+  --on-primary: #0D1117;
+
+  /* Semânticas */
+  --success: #3FB950;
+  --warning: #E3B341;
+  --danger: #F85149;
+  --info: #58A6FF;
+
+  /* Sombras */
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+
+  /* Outros */
+  --color-scheme: dark;
+}
+
+[data-theme="grayellow"] {
+  /* Superfícies */
+  --bg-base: #121212;
+  --bg-surface: #1A1A19;
+  --bg-elevated: #242422;
+  --bg-hover: #2D2D2A;
+  --border: #3A3A36;
+
+  /* Texto */
+  --text-primary: #ECEAE4;
+  --text-secondary: #A8A69E;
+  --text-muted: #76746C;
+
+  /* Primária */
+  --primary: #F5C518;
+  --primary-hover: #FFD43B;
+  --primary-active: #D9AC0A;
+  --primary-subtle: rgba(245, 197, 24, 0.12);
+  --primary-text: #F5C518;
+  --on-primary: #16140A;
+
+  /* Semânticas */
+  --success: #6CC070;
+  --warning: #FF9F43;
+  --danger: #F26B5E;
+  --info: #6CB4E8;
+  
+  /* Sombras */
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+
+  /* Outros */
+  --color-scheme: dark;
+}
+  [data-theme="light"] {
+
+  /* Superfícies */
+  --bg-base: #F7F6F2;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: #EFEDE6;
+  --border: #DDDAD0;
+
+  /* Texto */
+  --text-primary: #1C1B18;
+  --text-secondary: #5E5C54;
+  --text-muted: #8A877D;
+
+  /* Primária */
+  --primary: #F5C518;
+  --primary-hover: #FFD43B;
+  --primary-active: #D9AC0A;
+  --primary-subtle: rgba(245, 197, 24, 0.15);
+  --primary-text: #8A6A00;
+  --on-primary: #16140A;
+
+  /* Semânticas */
+  --success: #2E8B57;
+  --warning: #D9730D;
+  --danger: #D6402F;
+  --info: #2B7BC0;
+
+  /* Sombras */
+  --shadow: 0 4px 16px rgba(28, 27, 24, 0.12);
+
+  /* Outros */
+  --color-scheme: light;
+ }
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--bg-base) 0%, var(--bg-elevated) 100%);
+}
+
+h1 {
+  color: var(--text-primary);
+  font-size: 32px;
+}
+
+input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--primary-active);
+  outline-offset: 3px;
+}
+
+button {
+  font-weight: bold;
+  font-size: 15px;
+}     
+
+.btn-outline {
+  border-radius: 30px;
+  padding: 10px;
+  color: var(--text-primary);
+  border: var(--primary) solid;
+  background-color: transparent;
+}
+
+.btn-outline:hover {
+  background-color: var(--primary-hover);
+  color: var(--on-primary);
+  border: none;
+  cursor: pointer;
+} 
+
+.btn-outline:focus-visible {
+  outline: 2px solid var(--primary-active);
+  outline-offset: 2px;
+}  
+

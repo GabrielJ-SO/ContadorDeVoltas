@@ -1,0 +1,51 @@
+.container-cadastro {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding-top: 150px;
+    gap: 20px;
+}
+
+.form-cadastro {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: var(--bg-surface);
+    max-width: 50%;
+    width: 400px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+
+    & button {
+        border-radius: 30px;
+        background-color: var(--primary);
+        height: 40px;
+        border: none;
+        cursor: pointer;
+        color: var(--on-primary)
+    }
+
+    & button:hover {
+        background-color: var(--primary-hover);
+        background-color: transparent;
+        color: var(--text-primary);
+        border: var(--primary) solid 2px;
+    }
+
+    & button:focus-visible {
+        outline: 2px solid var(--primary-active);
+        outline-offset: 2px;
+    }
+
+    & input {
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        height: 40px;
+        background-color: var(--bg-hover);
+        padding-left: 10px;
+        color: var(--text-primary);
+        outline: none;
+    }
+}
