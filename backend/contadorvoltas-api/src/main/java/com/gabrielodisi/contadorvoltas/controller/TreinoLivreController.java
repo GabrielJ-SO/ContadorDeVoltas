@@ -15,7 +15,7 @@ public class TreinoLivreController {
     @Autowired
     TreinoLivreService service;
 
-    @PostMapping("/iniciar")
+    @PostMapping("/criar")
     public TreinoLivre iniciarTreino(@RequestBody TreinoLivre treino) { return service.iniciarTreino(treino); }
 
 }

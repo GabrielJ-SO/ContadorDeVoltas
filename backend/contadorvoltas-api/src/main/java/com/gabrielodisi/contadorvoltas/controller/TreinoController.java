@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/treinos")
@@ -18,13 +19,13 @@ public class TreinoController {
     @Autowired
     private TreinoService service;
 
-    @DeleteMapping("/del/{id}")
+    @DeleteMapping("/{id}/del")
     public void deletar(@PathVariable Long id) { service.deletar(id); }
 
-    @GetMapping("/buscar/{id}/voltas")
+    @GetMapping("/{id}/buscar/voltas")
     public List<Volta> buscarVoltas(@PathVariable Long id) { return service.buscarVoltas(id); }
 
-    @GetMapping("/buscar/{id}")
+    @GetMapping("/{id}/buscar")
     public ResponseEntity<Treino> buscarPorId(@PathVariable Long id) {
         Optional<Treino> treinoCorrida = service.buscarPorId(id);
         return treinoCorrida.map(ResponseEntity::ok)
@@ -37,14 +38,14 @@ public class TreinoController {
         return ResponseEntity.ok().build();
     }
 
-    @PostMapping("/concluir/{id}")
+    @PostMapping("/{id}/concluir")
     public ResponseEntity<Void> finalizarTreino(@PathVariable Long id) {
         service.finalizarTreino(id);
         return ResponseEntity.ok().build();
     }
 
-    @PostMapping("/iniciar/{atleta_id}/{id}")
-    public ResponseEntity<Void> iniciarTreino(@PathVariable Long id,  @PathVariable Long atleta_id) {
+    @PostMapping("/{id}/iniciar/{atleta_id}")
+    public ResponseEntity<Void> iniciarTreino(@PathVariable Long id,  @PathVariable UUID atleta_id) {
         service.iniciarTreino(id, atleta_id);
         return ResponseEntity.ok().build();
     }
