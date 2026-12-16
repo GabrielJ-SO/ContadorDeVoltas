@@ -12,7 +12,7 @@ public class TreinoCorridaController {
     @Autowired
     private TreinoCorridaService service;
 
-    @PostMapping("/iniciar")
+    @PostMapping("/criar")
     public TreinoCorrida iniciarTreino(@RequestBody TreinoCorrida treinoCorrida) { return service.iniciarTreino(treinoCorrida); }
 
 }

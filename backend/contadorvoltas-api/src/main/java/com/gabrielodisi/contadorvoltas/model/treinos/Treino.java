@@ -4,7 +4,6 @@ import com.gabrielodisi.contadorvoltas.model.Atleta;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +28,7 @@ abstract public class Treino {
     private String nome;
     private LocalDateTime data_hora;
     private EstadoTreino estado = EstadoTreino.NAO_INICIADO;
+    private TipoTreino tipo;
     protected int distanciaCorridaMetros = 0;
 
     public abstract boolean registrarVolta(long tempoVolta);

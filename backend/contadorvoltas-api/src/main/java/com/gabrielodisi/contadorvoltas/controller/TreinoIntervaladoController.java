@@ -15,10 +15,10 @@ public class TreinoIntervaladoController {
     @Autowired
     private TreinoIntervaladoService service;
 
-    @PostMapping("/iniciar")
+    @PostMapping("/criar")
     public TreinoIntervalado iniciarTreino(@RequestBody TreinoIntervalado treino) { return service.iniciarTreino(treino); }
 
-    @GetMapping("/tiros/{id}")
+    @GetMapping("/{id}/tiros")
     public List<Tiro> listarTiros(@PathVariable Long id){ return service.listarTiros(id); }
 
 
