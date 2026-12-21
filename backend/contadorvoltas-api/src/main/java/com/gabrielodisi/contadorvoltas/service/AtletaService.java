@@ -1,5 +1,7 @@
 package com.gabrielodisi.contadorvoltas.service;
 
+import com.gabrielodisi.contadorvoltas.dto.TreinoResponse;
+import com.gabrielodisi.contadorvoltas.mapper.TreinoMapper;
 import com.gabrielodisi.contadorvoltas.model.Atleta;
 import com.gabrielodisi.contadorvoltas.model.treinos.Treino;
 import com.gabrielodisi.contadorvoltas.repository.AtletaRepository;
@@ -7,9 +9,7 @@ import com.gabrielodisi.contadorvoltas.repository.TreinoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.awt.print.Pageable;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -21,6 +21,8 @@ public class AtletaService {
     private AtletaRepository repository;
     @Autowired
     private TreinoRepository treinoRepository;
+
+    private TreinoMapper treinoMapper = new TreinoMapper();
 
     public Optional<Atleta> buscarPorId(UUID id) { return repository.findById(id); }
 
@@ -69,6 +71,17 @@ public class AtletaService {
         Optional<Atleta> atleta = repository.findById(id);
         if (atleta.isPresent()) {
             return repository.listarTreinosComLimite(id, PageRequest.of(inicio, fim));
+        }
+        else {
+            throw new RuntimeException("Atleta não encontrado.");
+        }
+    }
+
+    public TreinoResponse buscarUltimoTreinoCriado(UUID id) {
+        Optional<Atleta> atleta = repository.findById(id);
+        if (atleta.isPresent()) {
+            Treino treino = repository.buscarUltimoTreinoCriado(id);
+            return TreinoMapper.toResponse(treino);
         }
         else {
             throw new RuntimeException("Atleta não encontrado.");

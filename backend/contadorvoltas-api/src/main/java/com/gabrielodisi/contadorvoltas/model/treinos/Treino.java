@@ -26,9 +26,8 @@ abstract public class Treino {
     Atleta atleta;
 
     private String nome;
-    private LocalDateTime data_hora;
+    private LocalDateTime dataHora;
     private EstadoTreino estado = EstadoTreino.NAO_INICIADO;
-    private TipoTreino tipo;
     protected int distanciaCorridaMetros = 0;
 
     public abstract boolean registrarVolta(long tempoVolta);
@@ -36,7 +35,7 @@ abstract public class Treino {
     public boolean iniciarTreino() {
         if (this.estado == EstadoTreino.NAO_INICIADO) {
             this.estado = EstadoTreino.EM_ANDAMENTO;
-            this.data_hora = LocalDateTime.now();
+            this.dataHora = LocalDateTime.now();
             return true;
         }
 

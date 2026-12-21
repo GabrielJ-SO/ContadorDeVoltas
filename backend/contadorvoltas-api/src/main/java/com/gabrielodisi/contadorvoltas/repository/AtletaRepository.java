@@ -1,5 +1,6 @@
 package com.gabrielodisi.contadorvoltas.repository;
 
+import com.gabrielodisi.contadorvoltas.dto.TreinoResponse;
 import com.gabrielodisi.contadorvoltas.model.Atleta;
 import com.gabrielodisi.contadorvoltas.model.treinos.Treino;
 import org.springframework.data.domain.Pageable;
@@ -22,5 +23,10 @@ public interface AtletaRepository extends JpaRepository<Atleta, UUID> {
     @Query("SELECT t FROM Treino t WHERE t.atleta.id = :id")
     List<Treino> listarTreinosComLimite(@Param("id") UUID id, Pageable pageable);
 
+
+    @Query("SELECT t FROM Treino t WHERE t.estado = 1 AND t.atleta.id = :id" +
+            " ORDER BY t.id DESC" +
+            " LIMIT 1")
+    Treino buscarUltimoTreinoCriado(@Param("id") UUID id);
 }
 

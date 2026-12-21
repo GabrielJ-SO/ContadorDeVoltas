@@ -1,6 +1,7 @@
 package com.gabrielodisi.contadorvoltas.controller;
 
 import com.gabrielodisi.contadorvoltas.dto.LoginAtletaDTO;
+import com.gabrielodisi.contadorvoltas.dto.TreinoResponse;
 import com.gabrielodisi.contadorvoltas.model.Atleta;
 import com.gabrielodisi.contadorvoltas.model.treinos.Treino;
 import com.gabrielodisi.contadorvoltas.service.AtletaService;
@@ -58,6 +59,13 @@ public class AtletaController {
     public ResponseEntity<List<Treino>> listarTreinosComLimite(@PathVariable UUID id, @PathVariable Integer inicio, @PathVariable Integer fim){
         Optional<List<Treino>> treinos = Optional.ofNullable(service.listarTreinosComLimite(id, inicio, fim));
         return treinos.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/{id}/treino/ultimo_criado")
+    public ResponseEntity<TreinoResponse> buscarUltimoTreinoCriado(@PathVariable UUID id){
+        Optional<TreinoResponse> treino = Optional.ofNullable(service.buscarUltimoTreinoCriado(id));
+        return treino.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
