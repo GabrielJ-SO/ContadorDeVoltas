@@ -15,6 +15,7 @@ export function TreinoLivreForm() {
 
     const body = {
         'nome': nome,
+        'tipo': 0,
         'atleta': {'id': getAtletaId()}
     };
 
@@ -48,6 +49,7 @@ export function TreinoCorridaForm() {
         const body = {
             'nome': nome,
             'numeroVoltas': numeroVoltas,
+            'tipo': 1,
             'atleta': {'id': getAtletaId()}
         }
 
@@ -87,6 +89,7 @@ export function TreinoIntervaladoForm() {
             'numeroVoltas': numeroVoltas,
             'numeroTiros': numeroIntervalos,
             'tempoDescanso': tempoDescansoMS,
+            'tipo': 2,
             'atleta': {'id': getAtletaId()}
         }
 

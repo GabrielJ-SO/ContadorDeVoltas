@@ -6,6 +6,8 @@ import { GiWeightLiftingUp } from "react-icons/gi";
 import { PiHouseLineBold } from "react-icons/pi";
 import { BiRun, BiExit} from "react-icons/bi";
 
+import { local, session} from '../../utils/storage.js'
+import STORAGE_KEYS from '../../constants/storageKeys.js'
 
 import './style.css'
 
@@ -18,6 +20,12 @@ function Sidebar({ nome, descricao, children}) {
     function handleItem(e) {
         document.getElementsByClassName('side-item active')[0].classList.remove('active');
         e.currentTarget.parentElement.classList.add('active');
+    }
+
+    function exit() {
+        session.remove(STORAGE_KEYS.ATLETA);
+        local.remove(STORAGE_KEYS.SAVE);
+        location.reload();
     }
 
     return (
@@ -70,7 +78,7 @@ function Sidebar({ nome, descricao, children}) {
                 </div>
 
                 <div id="logout">
-                    <button id="logout_btn">
+                    <button id="logout_btn" onClick={exit}>
                         <BiExit className="sidebar-icon" />
                         <span className="item-description"> Sair </span>
                     </button>

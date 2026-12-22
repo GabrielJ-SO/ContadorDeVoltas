@@ -3,7 +3,7 @@
     justify-content: start;
     align-items: center;
     height: 15vh;
-    padding-left: 10%;
+    padding-left: 5%;
     margin-bottom: 2rem;
 }
 
@@ -12,17 +12,6 @@
     flex-flow: wrap;
     width: 92%;
     height: 100%;
-    margin-left: 3%;
+    margin-left: 5%;
     gap: 15px;
-
-    border: 1px solid var(--border);
-}
-
-.card-home {
-    display: flex;
-    
-    background-color: var(--bg-surface);
-    box-shadow: var(--shadow);
-
-
 }

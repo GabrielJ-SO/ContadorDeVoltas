@@ -8,3 +8,15 @@ export const timeToMillis = (time) => {
  
     return timeMS;
 }
+
+export const millisToTime = (timeMS) => {
+    let min = Math.floor((timeMS/1000)/60);
+    let seg = (timeMS/1000)%60;
+
+    min.toString().padStart(2, '0');
+    seg.toString().padStart(2, '0');
+
+    const time = `${min}:${seg}`;
+
+    return time;
+}
