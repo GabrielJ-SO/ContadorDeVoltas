@@ -1,14 +1,14 @@
 package com.gabrielodisi.contadorvoltas.service;
 
+import com.gabrielodisi.contadorvoltas.dto.VoltaResponse;
 import com.gabrielodisi.contadorvoltas.model.treinos.Treino;
 import com.gabrielodisi.contadorvoltas.model.treinos.Volta;
 import com.gabrielodisi.contadorvoltas.repository.TreinoRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.transaction.Transactional;
-import jakarta.validation.constraints.Null;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -56,11 +56,12 @@ public class TreinoService {
         }
     }
 
-    public List<Volta> buscarVoltas(Long id){
+    @Transactional(readOnly = true)
+    public List<VoltaResponse> buscarVoltas(Long id){
         Treino treino = repository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Treino não encontrado."));
 
-        return treino.getVoltas();
+        return treino.getVoltas().stream().map((Volta volta) -> new VoltaResponse(volta.getNumero(), volta.getTempo())).toList();
     }
 
     @Transactional

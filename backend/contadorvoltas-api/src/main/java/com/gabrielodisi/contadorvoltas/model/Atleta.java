@@ -18,7 +18,7 @@ public class Atleta extends Pessoa {
     @Column(unique = true)
     private String tagRFID;
 
-    @OneToMany(mappedBy = "atleta", orphanRemoval = true, fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "atleta", orphanRemoval = true)
     @JsonIgnore
     private List<Treino> treinos;
 

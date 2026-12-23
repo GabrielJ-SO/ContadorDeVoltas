@@ -9,6 +9,7 @@ import com.gabrielodisi.contadorvoltas.repository.TreinoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -21,8 +22,6 @@ public class AtletaService {
     private AtletaRepository repository;
     @Autowired
     private TreinoRepository treinoRepository;
-
-    private TreinoMapper treinoMapper = new TreinoMapper();
 
     public Optional<Atleta> buscarPorId(UUID id) { return repository.findById(id); }
 
@@ -67,10 +66,12 @@ public class AtletaService {
         }
     }
 
-    public List<Treino> listarTreinosComLimite(UUID id, int inicio, int fim) {
+    @Transactional(readOnly = true)
+    public List<TreinoResponse> listarTreinosComLimite(UUID id, int inicio, int fim) {
         Optional<Atleta> atleta = repository.findById(id);
         if (atleta.isPresent()) {
-            return repository.listarTreinosComLimite(id, PageRequest.of(inicio, fim));
+            List<Treino> treinos = repository.listarTreinosComLimite(id, PageRequest.of(inicio, fim));
+            return treinos.stream().map(TreinoMapper::toResponse).toList();
         }
         else {
             throw new RuntimeException("Atleta não encontrado.");

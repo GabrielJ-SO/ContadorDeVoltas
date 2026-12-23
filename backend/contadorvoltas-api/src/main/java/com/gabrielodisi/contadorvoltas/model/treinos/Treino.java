@@ -17,7 +17,7 @@ abstract public class Treino {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ElementCollection (fetch = FetchType.EAGER)
+    @ElementCollection (fetch = FetchType.LAZY)
     @CollectionTable(name = "treino_voltas", joinColumns = @JoinColumn(name = "treino_id"))
     private List<Volta> voltas = new ArrayList<>();
 

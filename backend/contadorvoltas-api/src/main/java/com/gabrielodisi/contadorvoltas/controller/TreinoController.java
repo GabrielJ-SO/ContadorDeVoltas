@@ -1,6 +1,7 @@
 package com.gabrielodisi.contadorvoltas.controller;
 
 import com.gabrielodisi.contadorvoltas.dto.RegistroVoltaDTO;
+import com.gabrielodisi.contadorvoltas.dto.VoltaResponse;
 import com.gabrielodisi.contadorvoltas.model.treinos.Treino;
 import com.gabrielodisi.contadorvoltas.model.treinos.Volta;
 import com.gabrielodisi.contadorvoltas.service.TreinoService;
@@ -23,7 +24,7 @@ public class TreinoController {
     public void deletar(@PathVariable Long id) { service.deletar(id); }
 
     @GetMapping("/{id}/buscar/voltas")
-    public List<Volta> buscarVoltas(@PathVariable Long id) { return service.buscarVoltas(id); }
+    public List<VoltaResponse> buscarVoltas(@PathVariable Long id) { return service.buscarVoltas(id); }
 
     @GetMapping("/{id}/buscar")
     public ResponseEntity<Treino> buscarPorId(@PathVariable Long id) {
