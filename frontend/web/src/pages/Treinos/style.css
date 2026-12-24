@@ -1,0 +1,32 @@
+
+#treinos_header {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    height: 15vh;
+    padding-left: 5%;
+    margin-bottom: 2rem;
+}
+
+#treinos_footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    height: 15vh;
+
+}
+
+.container-treinos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 92%;
+    height: 70vh;
+    margin-left: 5%;
+    margin-bottom: 2%;
+    gap: 25px;
+    border: 1px 1px 1px 1px solid var(--border);
+}

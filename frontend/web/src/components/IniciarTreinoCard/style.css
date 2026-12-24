@@ -1,4 +1,4 @@
-.card {
+.criar-treino-card {
     background-color: var(--bg-surface);
     padding: 2% 4%;
     border-radius: 15px;
@@ -7,6 +7,11 @@
     flex-direction: column;
     align-items: center;
     gap: 5%;
+
+    & h2 {
+        font-size: 19px;  
+    }
+
 
     & ul {
         margin-top: 4%;
@@ -39,4 +44,5 @@
     }
 
 }
+
 

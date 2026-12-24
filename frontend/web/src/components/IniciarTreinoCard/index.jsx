@@ -9,7 +9,7 @@ function IniciarTreinoCard({header, treino}) {
 
     if (!treino) {
         return (
-           <div className='card'>
+           <div className='criar-treino-card'>
                 <h2> Não há treinos pronto </h2>
                 
                 <button> <NavLink to="criar_treino">   Criar Treino   </NavLink> </button>
@@ -18,7 +18,7 @@ function IniciarTreinoCard({header, treino}) {
     }
     else if (treino.tipo === 'LivreResponse') {
         return (
-            <div className='card'>
+            <div className='criar-treino-card'>
                 <h2> {header} </h2>
                 <ul>
                     <li>
@@ -35,7 +35,7 @@ function IniciarTreinoCard({header, treino}) {
     }
     else if (treino.tipo == "CorridaResponse") {
         return (
-            <div className='card'>
+            <div className='criar-treino-card'>
                 <h2> {header} </h2>
                 <ul>
                     <li>
@@ -49,7 +49,7 @@ function IniciarTreinoCard({header, treino}) {
                     </li>
                 </ul>
 
-                <button id="iniciar_treino"> Criar Treino </button> 
+                <button id="iniciar_treino"> Iniciar </button> 
             </div>
         )
     }
@@ -58,7 +58,7 @@ function IniciarTreinoCard({header, treino}) {
         const tempoDescanso = millisToTime(treino.tempoDescanso);
 
         return (
-            <div className='card'>
+            <div className='criar-treino-card'>
                 <h2> {header} </h2>
                 <ul>
                     <li>
@@ -74,7 +74,7 @@ function IniciarTreinoCard({header, treino}) {
                         <p><strong> Número de Voltas: </strong> {treino.numeroVoltas} </p>   
                     </li>
                     <li>
-                        <p><strong> Tempo de Descanso </strong> {`${tempoDescanso} min.`} </p>   
+                        <p><strong> Tempo de Descanso </strong> {`${tempoDescanso}`} </p>   
                     </li>
                 </ul>
 

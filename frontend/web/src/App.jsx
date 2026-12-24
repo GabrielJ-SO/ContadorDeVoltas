@@ -5,6 +5,7 @@ import Login from './pages/Login'
 import Cadastro from './pages/Cadastro'
 import Home from './pages/Home'
 import CriarTreino from "./pages/CriarTreino";
+import Treinos from "./pages/Treinos";
 
 function App() {
 
@@ -16,6 +17,7 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/criar_treino" element={<CriarTreino />} />
+          <Route path="/treinos" element={<Treinos />} />
         </Route>
       </Routes>
   )
