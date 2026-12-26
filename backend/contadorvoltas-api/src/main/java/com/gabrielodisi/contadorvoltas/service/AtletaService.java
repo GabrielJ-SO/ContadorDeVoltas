@@ -78,6 +78,7 @@ public class AtletaService {
         }
     }
 
+    @Transactional(readOnly = true)
     public TreinoResponse buscarUltimoTreinoCriado(UUID id) {
         Optional<Atleta> atleta = repository.findById(id);
         if (atleta.isPresent()) {

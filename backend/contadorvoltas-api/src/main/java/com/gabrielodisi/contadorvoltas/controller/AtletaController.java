@@ -24,7 +24,7 @@ public class AtletaController {
     @PostMapping
     public Atleta salvar(@RequestBody Atleta atleta){ return service.salvar(atleta); }
 
-    @PatchMapping("/tag/update/{id}")
+    @PatchMapping("/{id}/tag/update")
     public ResponseEntity<Atleta> atualizarTag(@PathVariable("id") UUID id, @RequestBody Map<String, String> payload) {
         Atleta atleta = service.atualizarTag(id, payload.get("tag"));
         return ResponseEntity.ok(atleta);
