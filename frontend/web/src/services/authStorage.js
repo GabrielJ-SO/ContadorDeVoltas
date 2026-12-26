@@ -1,4 +1,4 @@
-import { session } from "../utils/storage.js";
+import { session, local } from "../utils/storage.js";
 import  STORAGE_KEYS  from '../constants/storageKeys.js';
 
 export const getAtletaId = () => {
@@ -9,6 +9,8 @@ export const getAtletaTag = () => {
     return session.get(STORAGE_KEYS.ATLETA).tag;
 
 }
+
 export const updateAtletaTag = (newTag) => {
-    // falta terminar
+    session.update(STORAGE_KEYS.ATLETA, 'tag', newTag);
+    local.update(STORAGE_KEYS.SAVE, 'tag', newTag);
 }

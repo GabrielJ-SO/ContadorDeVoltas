@@ -15,8 +15,15 @@ const criarStorage = (storage) => ({
       
     }
   },
-  update() {
-    // Falta terminar
+  update(key, item, newValue) {
+    try {
+      const obj = JSON.parse(storage.getItem(key));
+      obj[item] = newValue;
+      storage.setItem(key, JSON.stringify(obj));
+    }
+    catch(error){
+      console.log(error.message);
+    }
   },
   remove(chave) {
     storage.removeItem(chave);
