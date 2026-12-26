@@ -15,6 +15,9 @@ const criarStorage = (storage) => ({
       
     }
   },
+  update() {
+    // Falta terminar
+  },
   remove(chave) {
     storage.removeItem(chave);
   },
