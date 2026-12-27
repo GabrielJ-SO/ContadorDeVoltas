@@ -49,3 +49,43 @@
         width: 80%;
     }
 }
+
+#atleta_tag_config_form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+
+     & button {
+        border-radius: 30px;
+        background-color: var(--primary);
+        height: 35px;
+        border: none;
+        cursor: pointer;
+        width: 50%;
+        color: var(--on-primary)
+    }
+
+    & button:hover {
+        background-color: var(--primary-hover);
+        background-color: transparent;
+        color: var(--text-primary);
+        border: var(--primary) solid 2px;
+    }
+
+    & button:focus-visible {
+        outline: 2px solid var(--primary-active);
+        outline-offset: 2px;
+    }
+
+    & input {
+        border: 1px solid var(--border);
+        text-align: center;
+        border-radius: 30px;
+        height: 35px;
+        background-color: var(--bg-hover);
+        padding-left: 10px;
+        color: var(--text-primary);
+        outline: none;
+    }
+}

@@ -60,7 +60,7 @@ export function AtletaConfig() {
 
 
             <Popup aberto={aberto} aoFechar={() => setAberto(false)} titulo='Alterar Tag'>
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit} id='atleta_tag_config_form'>
                     <input type="text" size={30}  value={novaTag.join('')} onKeyDown={handleKeyDown} onChange={() => {}} required/>
                     <button type='submit' onClick={atualizarTag}> Salvar </button>
                 </form>
