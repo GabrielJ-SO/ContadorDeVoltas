@@ -1,11 +1,35 @@
 import { NavLink } from 'react-router-dom';
 
+import firmware from '../../services/firmware.js';
+import {getAtletaTag} from '../../services/authStorage.js';
 import {millisToTime} from '../../utils/formatters.js';
 
 import './style.css';
 
 
 function IniciarTreinoCard({header, treino}) {
+
+    const iniciarTreino = async (e) => {
+        const infos = JSON.parse(e.target.value);
+
+        try {
+            if (infos.tipo == 'livre') {
+                const response = await firmware.get(`/start/freePractice?id=${infos.id}&tag=${getAtletaTag()}`);
+                console.log(response);
+            }
+            else if (infos.tipo == 'corrida') {
+                const response = await firmware.get(`/start/runningWorkout?id=${infos.id}&tag=${getAtletaTag()}&numLap=${infos.numVoltas}`);
+                console.log(response);
+            }
+            else if (infos.tipo == 'intervalado') {
+                const response = await firmware.get(`/start/intervalTraining?id=${infos.id}&tag=${getAtletaTag()}&numInt=${infos.numTiros}&numLap=${infos.numVoltas}&restTime=${infos.tmpDescanso}`);
+                console.log(response);
+            }
+        }
+        catch (error) {
+            console.log(error.message);
+        }
+    }
 
     if (!treino) {
         return (
@@ -29,7 +53,7 @@ function IniciarTreinoCard({header, treino}) {
                     </li>
                 </ul>
 
-                <button id="iniciar_treino"> Iniciar </button>
+                <button id="iniciar_treino_livre" value={`{"id": ${treino.id}, "tipo": "livre"}`} onClick={iniciarTreino}> Iniciar </button>
             </div>
         )
     }
@@ -49,7 +73,7 @@ function IniciarTreinoCard({header, treino}) {
                     </li>
                 </ul>
 
-                <button id="iniciar_treino"> Iniciar </button> 
+                <button id="iniciar_treino_corrida" value={`{"id": ${treino.id}, "tipo": "corrida", "numVoltas": ${treino.numeroVoltas}}`} onClick={iniciarTreino}> Iniciar </button> 
             </div>
         )
     }
@@ -78,7 +102,7 @@ function IniciarTreinoCard({header, treino}) {
                     </li>
                 </ul>
 
-                <button id="iniciar_treino"> Iniciar </button>
+                <button id="iniciar_treino_intervalado" value={`{"id": ${treino.id}, "tipo": "intervalado", "numTiros": ${treino.numeroTiros}, "numVoltas": ${treino.numeroVoltas}, "tmpDescanso": ${treino.tempoDescanso}}`} onClick={iniciarTreino}> Iniciar </button>
             </div>
         )
     }
